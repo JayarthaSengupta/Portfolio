@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio
 
-## Getting Started
+Next.js + TypeScript + Tailwind CSS. Needs Node.js 20.9 or newer.
 
-First, run the development server:
+## Run locally
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+    npm install
+    npm run dev        # http://localhost:3000
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Before pushing:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+    npm run lint
+    npm run build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy to Vercel
 
-## Learn More
+1. Create an empty GitHub repository, then:
 
-To learn more about Next.js, take a look at the following resources:
+       git init
+       git add .
+       git commit -m "Portfolio"
+       git branch -M main
+       git remote add origin <your-repo-url>
+       git push -u origin main
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. In Vercel: Add New > Project > import the repository > Deploy. Keep the default settings.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+No environment variables are required.
 
-## Deploy on Vercel
+## Where to edit
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Text, links, projects, skills, experience: `src/content/site.ts`
+- Colours and carousel size: `src/app/globals.css`
+- Resume: replace `public/resume/resume.pdf` (keep the name)
+- Offline / 408 / 503 pages: `public/*.html` (then bump `VERSION` in `public/sw.js`)

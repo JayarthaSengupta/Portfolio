@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/* Dark is the default; .light on <html> switches themes. */
+:root {
+  --bg: #0a0d14;
+  --surface: #121723;
+  --line: #252d3f;
+  --text: #e8ecf5;
+  --muted: #9aa5bb;
+  --accent: #5eead4;
+  --on-accent: #042f2a;
+  color-scheme: dark;
+}
+:root.light {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --line: #d5dbe7;
+  --text: #121723;
+  --muted: #4c576d;
+  --accent: #0f766e;
+  --on-accent: #ffffff;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  background: var(--bg);
+  color: var(--text);
+}
+/* faint grid behind the top of each page */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 36rem;
+  z-index: -1;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: 0.35;
+  mask-image: linear-gradient(black, transparent);
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.reveal { transition: opacity 0.7s ease; }
+.reveal-hidden { opacity: 0; }
+
+/* ---- Cylindrical carousel ---- */
+.ring-viewport {
+  --card-w: 280px;
+  --card-h: 400px;
+  /* half the card width / tan(180deg / 8), plus breathing room */
+  --radius: 372px;
+  position: relative;
+  height: calc(var(--card-h) + 80px);
+  perspective: 1500px;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  mask-image: linear-gradient(90deg, transparent, black 16%, black 84%, transparent);
+}
+.ring-viewport:active { cursor: grabbing; }
+@media (min-width: 1100px) {
+  .ring-viewport { --card-w: 340px; --card-h: 430px; --radius: 448px; }
+}
+.ring {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  width: var(--card-w);
+  height: var(--card-h);
+  margin-left: calc(var(--card-w) / -2);
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.22, 0.8, 0.28, 1);
+}
+.ring-card { position: absolute; inset: 0; backface-visibility: hidden; transition: opacity 0.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .ring, .ring-card { transition: none; }
+  .reveal-hidden { opacity: 1; }
+}
