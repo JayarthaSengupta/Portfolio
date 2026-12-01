@@ -1,35 +1,16 @@
-# Portfolio
+# Jayartha Sengupta · Portfolio
 
-Next.js + TypeScript + Tailwind CSS. Needs Node.js 20.9 or newer.
+Next.js (App Router) · TypeScript · Tailwind v4. No animation libraries.
 
-## Run locally
-
-    npm install
-    npm run dev        # http://localhost:3000
-
-Before pushing:
-
-    npm run lint
-    npm run build
-
-## Deploy to Vercel
-
-1. Create an empty GitHub repository, then:
-
-       git init
-       git add .
-       git commit -m "Portfolio"
-       git branch -M main
-       git remote add origin <your-repo-url>
-       git push -u origin main
-
-2. In Vercel: Add New > Project > import the repository > Deploy. Keep the default settings.
-
-No environment variables are required.
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # deploy: push to GitHub, import in Vercel, no config needed
+```
 
 ## Where to edit
 
-- Text, links, projects, skills, experience: `src/content/site.ts`
-- Colours, hero, dock and carousel size: `src/app/globals.css`
-- Resume: replace `public/resume/resume.pdf` (keep the name)
-- Offline / 408 / 503 pages: `public/*.html` (then bump `VERSION` in `public/sw.js`)
+- `lib/content.ts`: links, resumes, projects, per-technology popover text, technical landscape. Every `#` and lorem is a placeholder.
+- `public/intro/lid-base.svg` + `lid-stickers.svg`: placeholder lid and plain white stickers. Replace with your own images (any format) at the same aspect ratio and keep the two layers pixel-aligned. Update the two `href`s in `components/intro.tsx` and the `W`/`H` constants if the ratio changes.
+- `public/resume-sde.pdf`, `public/resume-aiml.pdf`: drop your PDFs here.
+- Feel knobs: `R`, `K`, `GAP` in `components/intro.tsx` (reveal size, drag, tail stretch). `SPREAD`, `STEP_VH`, `TURN_RATE` in `components/projects-showcase.tsx` (cylinder size, scroll per card, smoothing).

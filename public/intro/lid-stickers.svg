@@ -1,0 +1,12 @@
+<!-- PLACEHOLDER stickers: plain white shapes, transparent background, same 1600x1000 frame as lid-base.svg. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="#fff">
+  <circle cx="520" cy="330" r="70"/>
+  <rect x="695" y="235" width="130" height="130" rx="26" transform="rotate(-8 760 300)"/>
+  <polygon points="1010,270 1085,400 935,400"/>
+  <polygon transform="translate(1180 480)" points="75,0 37.5,65 -37.5,65 -75,0 -37.5,-65 37.5,-65"/>
+  <polygon transform="translate(420 560)" points="0,-80 20,-27.5 76.1,-24.7 32.3,10.5 47,64.7 0,34 -47,64.7 -32.3,10.5 -76.1,-24.7 -20,-27.5"/>
+  <rect x="590" y="555" width="220" height="90" rx="45" transform="rotate(6 700 600)"/>
+  <circle cx="1000" cy="680" r="53" fill="none" stroke="#fff" stroke-width="14"/>
+  <circle cx="880" cy="470" r="34"/>
+  <polygon points="600,690 655,740 600,790 545,740"/>
+</svg>

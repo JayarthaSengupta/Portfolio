@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #07080c;
+  --color-fg: #f2f4fa;
+  --color-muted: #8d93a8;
+  --color-line: rgb(255 255 255 / 0.09);
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+html { background: var(--color-bg); color-scheme: dark; }
+body { background: var(--color-bg); color: var(--color-fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
+::selection { background: rgb(255 255 255 / 0.9); color: #000; }
+
+/* ---------- Intro (laptop lid) ---------- */
+html[data-intro="active"], html[data-intro="active"] body { overflow: hidden; }
+
+.intro {
+  position: fixed; inset: 0; z-index: 60;
+  background: var(--color-bg);
+  touch-action: none; overscroll-behavior: none; will-change: transform;
+  transition: transform 1100ms var(--ease-in-out), visibility 0s linear 1100ms;
+}
+html:not([data-intro="active"]) .intro {
+  transform: translate3d(0, -101%, 0); visibility: hidden; pointer-events: none;
+}
+.intro-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.intro-skip {
+  position: absolute; top: 1.25rem; right: 1.25rem;
+  padding: 0.5rem 0.75rem; font-size: 0.7rem; letter-spacing: 0.2em;
+  color: rgb(255 255 255 / 0.6); border: 1px solid var(--color-line); border-radius: 8px;
+  background: rgb(255 255 255 / 0.03); backdrop-filter: blur(12px);
+  transition: color 150ms ease, border-color 150ms ease;
+}
+.intro-skip:hover { color: #fff; border-color: rgb(255 255 255 / 0.3); }
+
+.intro-cue {
+  position: absolute; bottom: 2rem; left: 50%; translate: -50% 0;
+  display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+  font-size: 0.7rem; letter-spacing: 0.25em; color: rgb(255 255 255 / 0.55);
+  pointer-events: none;
+}
+.intro-cue .wheel { position: relative; width: 22px; height: 34px; border: 1.5px solid rgb(255 255 255 / 0.5); border-radius: 12px; }
+.intro-cue .wheel::after {
+  content: ""; position: absolute; left: 50%; top: 7px; width: 3px; height: 7px; margin-left: -1.5px;
+  border-radius: 2px; background: #fff; animation: wheel 1.8s var(--ease-in-out) infinite;
+}
+@keyframes wheel { 0% { transform: translateY(0); opacity: 0; } 25% { opacity: 1; } 80%, 100% { transform: translateY(11px); opacity: 0; } }
+
+/* Hero settles into place as the lid lifts */
+.hero-stage { transition: transform 1100ms var(--ease-in-out); }
+html[data-intro="active"] .hero-stage { transform: translate3d(0, 7vh, 0); }
+
+/* ---------- Hero ---------- */
+.hero-name {
+  font-size: clamp(3.25rem, 15.5vw, 16rem); line-height: 0.88; letter-spacing: -0.045em; font-weight: 700;
+  background: linear-gradient(180deg, #fff 5%, #dfe6ff 40%, #7f89b4 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 60px rgb(150 170 255 / 0.14));
+}
+
+/* ---------- Nav dock ---------- */
+.dock-box {
+  position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 12px;
+  background: rgb(255 255 255 / 0.1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  will-change: transform, width;
+}
+.dock-box[data-ready="true"] { transition: transform 550ms var(--ease-in-out), width 550ms var(--ease-in-out), opacity 200ms ease; }
+
+/* ---------- Cards (concentric radii: 24 outer, 8 padding, 16 inner) ---------- */
+.card {
+  display: flex; flex-direction: column; height: 100%;
+  padding: 8px; border-radius: 24px;
+  border: 1px solid rgb(255 255 255 / 0.08); background: rgb(255 255 255 / 0.02);
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { background: rgb(255 255 255 / 0.045); border-color: rgb(255 255 255 / 0.14); }
+}
+.card-media {
+  border-radius: 16px; aspect-ratio: 16 / 10;
+  background: radial-gradient(120% 90% at 20% 0%, rgb(160 175 255 / 0.12), transparent 60%), rgb(255 255 255 / 0.03);
+}
+
+/* ---------- Cylinder carousel ---------- */
+.cyl-stage { position: relative; height: min(34rem, 64vh); transform-style: flat;
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.cyl-ring { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+.cyl-card { position: absolute; left: 50%; top: 50%; width: clamp(280px, 26vw, 380px); backface-visibility: hidden; will-change: opacity; }
+
+/* ---------- Mobile stack ---------- */
+.stack-item {
+  position: absolute; inset: 0;
+  transform: translate3d(0, calc(var(--d) * 14px), 0) scale(calc(1 - var(--d) * 0.05));
+  opacity: calc(1 - var(--d) * 0.35); z-index: calc(10 - var(--d));
+  transition: transform 500ms var(--ease-out), opacity 500ms var(--ease-out);
+}
+
+/* ---------- Tech ribbons ---------- */
+.ribbon { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.track { display: flex; width: max-content; animation: ribbon var(--dur, 48s) linear infinite; }
+.half { display: flex; flex-shrink: 0; }
+.half li {
+  padding-right: 3.5rem; white-space: nowrap; font-weight: 600; letter-spacing: -0.03em;
+  font-size: clamp(1.75rem, 4vw, 3.25rem);
+  background: linear-gradient(180deg, #fff, #8f98bd); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@keyframes ribbon { to { transform: translate3d(-50%, 0, 0); } }
+@media (hover: hover) and (pointer: fine) { .ribbon:hover .track { animation-play-state: paused; } }
+
+/* ---------- Tech popovers ---------- */
+.tech {
+  font-size: 1.25rem; font-weight: 500; text-decoration: underline; text-decoration-color: rgb(255 255 255 / 0.3);
+  text-underline-offset: 6px; border-radius: 6px; transition: box-shadow 200ms var(--ease-out), text-decoration-color 150ms ease;
+}
+.tech:hover { text-decoration-color: #fff; }
+.tech[data-hint="true"] { box-shadow: 0 0 0 6px rgb(255 255 255 / 0.1), 0 0 28px rgb(160 180 255 / 0.3); }
+.pop {
+  position: absolute; z-index: 20; top: calc(100% + 12px); left: 50%; width: min(18rem, calc(100vw - 24px));
+  padding: 0.9rem 1rem; border-radius: 14px; font-size: 0.875rem; line-height: 1.45; text-align: left;
+  background: #12141b; border: 1px solid rgb(255 255 255 / 0.12); box-shadow: 0 16px 40px rgb(0 0 0 / 0.5);
+  transform-origin: calc(50% - var(--dx, 0px)) 0;
+  opacity: 0; visibility: hidden; transform: translate(calc(-50% + var(--dx, 0px)), 4px) scale(0.96);
+  transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out), visibility 0s linear 160ms;
+}
+.pop[data-open="true"] { opacity: 1; visibility: visible; transform: translate(calc(-50% + var(--dx, 0px)), 0) scale(1); transition-delay: 0s; }
+.pop::before {
+  content: ""; position: absolute; top: -6px; left: calc(50% - var(--dx, 0px)); width: 10px; height: 10px; margin-left: -5px;
+  background: #12141b; border-left: 1px solid rgb(255 255 255 / 0.12); border-top: 1px solid rgb(255 255 255 / 0.12); transform: rotate(45deg);
+}
+
+/* ---------- Reduced motion: fewer, gentler ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .intro { transition: opacity 250ms linear, visibility 0s linear 250ms; }
+  html:not([data-intro="active"]) .intro { transform: none; opacity: 0; }
+  .hero-stage { transition: none; }
+  html[data-intro="active"] .hero-stage { transform: none; }
+  .intro-cue .wheel::after { animation: none; opacity: 1; }
+  .track { animation: none; flex-wrap: wrap; width: auto; }
+  .ribbon { mask-image: none; }
+  .half { flex-wrap: wrap; }
+  .half:nth-child(2), .half .rep { display: none; }
+  .dock-box[data-ready="true"] { transition: opacity 200ms ease; }
+  .stack-item, .pop { transition-duration: 1ms; }
+}

@@ -1,0 +1,26 @@
+<!-- PLACEHOLDER lid. Replace with your own edited laptop-lid image. Keep the same 1600x1000 frame as lid-stickers.svg so the layers stay aligned. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171a23"/><stop offset="1" stop-color="#090a0f"/>
+    </linearGradient>
+    <filter id="b70" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter>
+    <filter id="b110" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="110"/></filter>
+    <clipPath id="lid"><path id="shape" d="M300 120H1370V780L1270 880H230V220Z"/></clipPath>
+  </defs>
+  <!-- bloom outside the lid -->
+  <ellipse cx="800" cy="500" rx="720" ry="400" fill="#7f8cff" opacity=".07" filter="url(#b110)"/>
+  <path d="M300 120H1370V780L1270 880H230V220Z" fill="url(#body)"/>
+  <g clip-path="url(#lid)">
+    <!-- diffused light from within, no visible source -->
+    <ellipse cx="800" cy="420" rx="520" ry="230" fill="#d6e6ff" opacity=".2" filter="url(#b70)"/>
+    <ellipse cx="480" cy="650" rx="360" ry="190" fill="#8fb8ff" opacity=".17" filter="url(#b70)"/>
+    <ellipse cx="1130" cy="660" rx="360" ry="190" fill="#8a6cff" opacity=".15" filter="url(#b70)"/>
+    <!-- angular facets -->
+    <polygon points="230,220 760,120 640,880 230,880" fill="#fff" opacity=".025"/>
+    <polygon points="1370,120 1370,780 1000,880 1100,120" fill="#fff" opacity=".035"/>
+    <polygon points="760,120 1100,120 1000,880 640,880" fill="#000" opacity=".12"/>
+  </g>
+  <path d="M300 120H1370V780L1270 880H230V220Z" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.5"/>
+  <path d="M330 150H1340V765L1250 850H260V235Z" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="1"/>
+</svg>
