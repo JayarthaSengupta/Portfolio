@@ -11,7 +11,8 @@ export const siteUrl =
 
 export const site = {
   name: "Jayartha Sengupta",
-  headline: "Lorem ipsum dolor sit amet",
+  // Real facts shown in the four corners of the hero.
+  specs: ["B.E. Information Technology", "I²IT Pune", "Pune, India", "Class of 2026"],
   intro: LOREM,
   description: LOREM,
   resume: "/resume/resume.pdf",
@@ -56,6 +57,9 @@ export const projects: Project[] = [
   project("crowdchain", "CrowdChain"),
   project("managequik", "ManageQuik"),
   project("stockprediction", "StockPrediction"),
+  // Placeholders: rename these two.
+  project("project-five", "Project Five"),
+  project("project-six", "Project Six"),
 ];
 
 export const caseStudySections = [
@@ -70,7 +74,7 @@ export const skillGroups = ["Languages", "Frontend", "Backend", "Databases", "AI
 );
 
 type Entry = { title: string; meta: string; body: string };
-const entry: Entry = { title: "Lorem ipsum dolor", meta: "Lorem · 0000", body: LOREM };
+const entry: Entry = { title: "Lorem ipsum dolor", meta: "Lorem 0000", body: LOREM };
 
 // An empty array renders an empty state. Professional experience is left empty
 // on purpose so the site never shows employment that does not exist.

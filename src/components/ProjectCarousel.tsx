@@ -1,12 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Project } from "@/content/site";
 import { ProjectCard } from "./ProjectCard";
 import { EmptyState } from "./ui";
 
-const SLOTS = 8;
+const SLOTS = 12;
 const ANGLE = 360 / SLOTS;
 const SWIPE = 50; // px of horizontal movement that counts as a swipe
 const mod = (n: number, m: number) => ((n % m) + m) % m;
@@ -39,33 +39,101 @@ function useSwipe(onSwipe: (direction: 1 | -1) => void) {
 }
 
 function Controls({ label, move }: { label: string; move: (d: 1 | -1) => void }) {
-  const style = "rounded-full border border-line bg-surface p-2.5 hover:border-accent";
+  const style = "press rounded-full border border-line bg-surface p-2.5 hover:border-accent";
   return (
     <div className="mt-4 flex items-center justify-center gap-4">
       <button type="button" className={style} onClick={() => move(-1)} aria-label="Previous project">
-        <ChevronLeft size={18} aria-hidden />
+        <ChevronLeft size={18} strokeWidth={2.75} aria-hidden />
       </button>
-      <p aria-live="polite" className="min-w-40 text-center text-sm">{label}</p>
+      <p aria-live="polite" className="sr-only">{label}</p>
       <button type="button" className={style} onClick={() => move(1)} aria-label="Next project">
-        <ChevronRight size={18} aria-hidden />
+        <ChevronRight size={18} strokeWidth={2.75} aria-hidden />
       </button>
     </div>
   );
 }
 
-// Desktop and tablet: an 8-sided ring. `step` only ever counts up or down,
-// so going past the last card continues round to the first without rewinding.
+// Desktop and tablet: a 12-sided ring with four faces in front.
+// `pos` is a continuous card index driven by a spring; it never rewinds, so the loop is seamless.
 function Ring({ projects }: { projects: Project[] }) {
-  const [step, setStep] = useState(0);
-  const refs = useRef<(HTMLAnchorElement | null)[]>([]);
-  const front = mod(step, SLOTS);
-  const move = (d: 1 | -1) => setStep((s) => s + d);
-  const swipe = useSwipe(move);
-  // Projects repeat to fill all eight faces.
+  const [step, setStep] = useState(0); // where the ring is heading, in whole cards
+  const dragged = useRef(false);
+  const viewport = useRef<HTMLDivElement>(null);
+  const cards = useRef<(HTMLDivElement | null)[]>([]);
+  const motion = useRef({ pos: 0, vel: 0, target: 0, frame: 0, last: 0 });
+  const drag = useRef<{ x: number; pos: number; lastX: number; time: number; speed: number; moved: boolean } | null>(null);
   const slots = Array.from({ length: SLOTS }, (_, i) => projects[i % projects.length]);
+  // Faces -1, 0, 1, 2 relative to `step` are the four in front.
+  const inFront = (i: number, at = step) => mod(i - at + 1, SLOTS) < 4;
 
-  // Signed shortest distance from the front face, in faces (-4..3).
-  const offset = (i: number) => mod(i - front + SLOTS / 2, SLOTS) - SLOTS / 2;
+  const paint = useCallback(() => {
+    cards.current.forEach((el, i) => {
+      if (!el) return;
+      const turn = mod(i - motion.current.pos + SLOTS / 2, SLOTS) - SLOTS / 2;
+      const angle = turn * ANGLE - ANGLE / 2;
+      const away = Math.max(0, Math.abs(angle) - 45) / 45; // 0 for the front four
+      el.style.transform = `rotateY(${angle}deg) translateZ(var(--radius))`;
+      el.style.opacity = String(Math.max(0, 1 - away * 1.2));
+      el.style.visibility = away < 0.8 ? "visible" : "hidden";
+      el.style.filter = away ? `blur(${Math.min(away * 4, 4)}px)` : "";
+    });
+  }, []);
+
+  const run = useCallback(() => {
+    const m = motion.current;
+    if (m.frame) return;
+    m.last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min((now - m.last) / 1000, 1 / 30);
+      m.last = now;
+      m.vel += (90 * (m.target - m.pos) - 18 * m.vel) * dt; // slightly under critical damping
+      m.pos += m.vel * dt;
+      const done = Math.abs(m.target - m.pos) < 0.001 && Math.abs(m.vel) < 0.01;
+      if (done) m.pos = m.target;
+      paint();
+      m.frame = done ? 0 : requestAnimationFrame(tick);
+    };
+    m.frame = requestAnimationFrame(tick);
+  }, [paint]);
+
+  const goTo = useCallback((target: number) => {
+    motion.current.target = target;
+    setStep(Math.round(target));
+    run();
+  }, [run]);
+  const move = (d: 1 | -1) => goTo(Math.round(motion.current.target) + d);
+
+  useEffect(() => {
+    paint();
+    const el = viewport.current!;
+    const m = motion.current;
+    let snap = 0;
+    // React's onWheel is passive, so it cannot stop the page scrolling.
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey) return; // leave pinch-zoom alone
+      e.preventDefault();
+      const raw = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      goTo(m.target + (e.deltaMode === 1 ? raw * 16 : raw) / 220);
+      clearTimeout(snap);
+      snap = window.setTimeout(() => goTo(Math.round(m.target)), 160);
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      clearTimeout(snap);
+      cancelAnimationFrame(m.frame);
+      m.frame = 0;
+    };
+  }, [goTo, paint]);
+
+  const release = () => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d?.moved) return;
+    const fling = performance.now() - d.time < 80 ? d.speed : 0;
+    goTo(Math.round(motion.current.pos + fling * 0.15));
+  };
+  const pitch = () => (cards.current[0]?.offsetWidth ?? 240) * 1.1; // px of drag per card
 
   return (
     <div
@@ -76,47 +144,64 @@ function Ring({ projects }: { projects: Project[] }) {
         if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
         e.preventDefault();
         const d = e.key === "ArrowRight" ? 1 : -1;
+        const from = cards.current.findIndex((c) => c?.contains(e.target as Node));
         move(d);
-        // keep keyboard focus on whichever card is now in front
-        if (e.target instanceof HTMLAnchorElement) refs.current[mod(front + d, SLOTS)]?.focus({ preventScroll: true });
+        // keep keyboard focus in the same position among the front four
+        if (from >= 0) requestAnimationFrame(() => cards.current[mod(from + d, SLOTS)]?.querySelector("a")?.focus({ preventScroll: true }));
       }}
     >
       <div
+        ref={viewport}
         className="ring-viewport"
-        {...swipe}
         // browsers scroll overflow:hidden boxes to reveal focused children; undo that
         onScroll={(e) => { e.currentTarget.scrollLeft = 0; }}
+        onPointerDown={(e) => {
+          if (e.button !== 0) return;
+          dragged.current = false;
+          const m = motion.current;
+          m.target = m.pos; // catch the ring mid-spin
+          m.vel = 0;
+          drag.current = { x: e.clientX, pos: m.pos, lastX: e.clientX, time: performance.now(), speed: 0, moved: false };
+        }}
+        onPointerMove={(e) => {
+          const d = drag.current;
+          if (!d) return;
+          if (!d.moved && Math.abs(e.clientX - d.x) < 6) return;
+          if (!d.moved) e.currentTarget.setPointerCapture(e.pointerId);
+          d.moved = true;
+          const now = performance.now();
+          d.speed = (d.lastX - e.clientX) / pitch() / Math.max((now - d.time) / 1000, 0.008);
+          d.lastX = e.clientX;
+          d.time = now;
+          const m = motion.current;
+          m.pos = m.target = d.pos + (d.x - e.clientX) / pitch();
+          setStep(Math.round(m.pos));
+          paint();
+        }}
+        onPointerUp={() => {
+          const moved = drag.current?.moved;
+          release();
+          if (!moved) goTo(Math.round(motion.current.target));
+          dragged.current = !!moved;
+        }}
+        onPointerCancel={release}
+        // swallow the click that follows a drag
+        onClickCapture={(e) => {
+          if (!dragged.current) return;
+          e.preventDefault();
+          e.stopPropagation();
+          dragged.current = false;
+        }}
       >
-        <div className="ring" style={{ transform: `translateZ(calc(var(--radius) * -1)) rotateY(${-step * ANGLE}deg)` }}>
-          {slots.map((project, i) => {
-            const distance = Math.abs(offset(i));
-            return (
-              <div
-                key={i}
-                className="ring-card"
-                style={{
-                  transform: `rotateY(${i * ANGLE}deg) translateZ(var(--radius))`,
-                  opacity: distance === 0 ? 1 : distance === 1 ? 0.75 : 0.4,
-                }}
-              >
-                <ProjectCard
-                  project={project}
-                  ref={(el) => { refs.current[i] = el; }}
-                  tabIndex={i === front ? 0 : -1}
-                  aria-hidden={i === front ? undefined : true}
-                  onClick={(e) => {
-                    // a side card rotates to the front; the front card opens
-                    if (i === front) return;
-                    e.preventDefault();
-                    setStep((s) => s + offset(i));
-                  }}
-                />
-              </div>
-            );
-          })}
+        <div className="ring-track">
+          {slots.map((project, i) => (
+            <div key={i} ref={(el) => { cards.current[i] = el; }} className="ring-card" inert={!inFront(i)}>
+              <ProjectCard project={project} />
+            </div>
+          ))}
         </div>
       </div>
-      <Controls label={slots[front].name} move={move} />
+      <Controls label={[0, 1, 2, 3].map((k) => slots[mod(step - 1 + k, SLOTS)].name).join(", ")} move={move} />
     </div>
   );
 }
@@ -162,7 +247,7 @@ export function ProjectCarousel({ projects }: { projects: Project[] }) {
     <>
       <div className="hidden motion-safe:md:block"><Ring projects={projects} /></div>
       <div className="hidden motion-safe:max-md:block"><Stack projects={projects} /></div>
-      <ul className="hidden gap-4 motion-reduce:grid sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="hidden gap-4 motion-reduce:grid sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((p) => <li key={p.slug}><ProjectCard project={p} /></li>)}
       </ul>
     </>

@@ -1,6 +1,6 @@
 // Shows custom pages when a page navigation fails. Works from the second page load,
 // after this worker has installed. Bump VERSION when you edit the fallback pages.
-const VERSION = "fallbacks-v1";
+const VERSION = "fallbacks-v2";
 const PAGES = { offline: "/offline.html", timeout: "/408.html", unavailable: "/503.html" };
 const TIMEOUT_MS = 15000;
 

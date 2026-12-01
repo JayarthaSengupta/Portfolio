@@ -30,6 +30,6 @@ No environment variables are required.
 ## Where to edit
 
 - Text, links, projects, skills, experience: `src/content/site.ts`
-- Colours and carousel size: `src/app/globals.css`
+- Colours, hero, dock and carousel size: `src/app/globals.css`
 - Resume: replace `public/resume/resume.pdf` (keep the name)
 - Offline / 408 / 503 pages: `public/*.html` (then bump `VERSION` in `public/sw.js`)

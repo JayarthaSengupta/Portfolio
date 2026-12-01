@@ -6,7 +6,7 @@ const icons = { email: Mail, linkedin: FaLinkedin, github: FaGithub };
 
 export function ContactLinks({ detailed = false }: { detailed?: boolean }) {
   return (
-    <ul className={detailed ? "grid gap-4 sm:grid-cols-3" : "flex flex-wrap gap-3"}>
+    <ul className={detailed ? "flex flex-col gap-4" : "flex flex-wrap gap-3"}>
       {site.contacts.map(({ id, label, value, href }) => {
         const Icon = icons[id];
         const external = href.startsWith("http");
@@ -15,11 +15,11 @@ export function ContactLinks({ detailed = false }: { detailed?: boolean }) {
             <a
               href={href}
               {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-              className="flex h-full items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 hover:border-accent"
+              className="press flex items-center gap-3 py-2 hover:text-accent"
             >
-              <Icon size={18} aria-hidden />
+              <Icon size={20} aria-hidden />
               <span className="min-w-0">
-                <span className="block text-sm font-medium">{label}</span>
+                <span className="block text-sm font-bold">{label}</span>
                 {detailed && <span className="block text-xs break-all text-muted">{value}</span>}
               </span>
             </a>

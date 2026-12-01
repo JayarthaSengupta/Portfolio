@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Reveal } from "@/components/Reveal";
 import { container, PageHeader, Placeholder, secondaryButton } from "@/components/ui";
 import { caseStudySections, LOREM, projects } from "@/content/site";
 
@@ -28,14 +27,14 @@ export default async function ProjectPage({ params }: Props) {
     <article>
       <PageHeader title={project.name} intro={project.summary} />
       <div className={`${container} pb-20`}>
-        <p className="font-mono text-xs text-muted">{project.category} · {project.status} · {project.tags.join(", ")}</p>
+        <p className="text-xs text-muted">{project.category}, {project.status}, {project.tags.join(", ")}</p>
         <div className="mt-5 mb-10 flex flex-wrap gap-3">
           <a href={project.repo} target="_blank" rel="noopener noreferrer" className={secondaryButton}>GitHub repository</a>
           <Link href="/projects" className={secondaryButton}>Back to Projects</Link>
         </div>
         {caseStudySections.map((title) => (
-          <Reveal key={title} className="border-t border-line py-10">
-            <h2 className="mb-4 text-xl font-semibold">{title}</h2>
+          <div key={title} className="border-t border-line py-10">
+            <h2 className="mb-4 text-xl ">{title}</h2>
             {title === "Interactive Demo" ? (
               <Placeholder label="Live demo placeholder: not yet available" className="h-72 px-4 text-center" />
             ) : (
@@ -44,7 +43,7 @@ export default async function ProjectPage({ params }: Props) {
                 {title === "Architecture" && <Placeholder label="Architecture diagram" className="mt-5 h-56" />}
               </>
             )}
-          </Reveal>
+          </div>
         ))}
         <nav aria-label="Other projects" className="flex flex-wrap gap-3 border-t border-line pt-8">
           {others.map((p) => <Link key={p.slug} href={`/projects/${p.slug}`} className={secondaryButton}>{p.name}</Link>)}

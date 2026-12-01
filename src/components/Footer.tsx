@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="border-t border-line py-10">
       <div className={`${container} flex flex-col gap-6`}>
         <div>
-          <p className="font-semibold">{site.name}</p>
+          <p className="font-bold">{site.name}</p>
           <p className="mt-1 max-w-md text-sm text-muted">{site.description}</p>
         </div>
         <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
