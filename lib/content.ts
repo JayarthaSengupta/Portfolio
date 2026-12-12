@@ -3,15 +3,20 @@
 export const site = {
   name: "Jayartha Sengupta",
   role: "Software Engineering | AI & Machine Learning",
-  tagline: "Building Intelligent Software. End-to-End.",
+  tagline: "Conceptualising Ideas. Engineering Solutions.",
   // TODO: replace "#" with real URLs (email as "mailto:you@domain").
-  links: { github: "#", linkedin: "#", email: "#" },
+  links:
+  { github: "https://github.com/JayarthaSengupta",
+    linkedin: "https://www.linkedin.com/in/jayartha-sengupta/",
+    email: "mailto:jayarthasen31@gmail.com" },
   // TODO: drop these PDFs into /public.
-  resumes: [
-    { label: "Software Developer", href: "/resume-sde.pdf" },
-    { label: "AI/ML Engineer", href: "/resume-aiml.pdf" },
-  ],
+  resumes: [{ label: "Software Developer", href: "/JayarthaSengupta_CV.pdf" }],
 };
+
+
+export const contactIntro =
+  "For enquiries, collaborations, or opportunities, feel free to reach out. I'm always open to conversations around software engineering and technology.";
+
 
 export const lorem =
   "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.";
@@ -53,13 +58,19 @@ export const projects: Project[] = [
     stack: ["Lorem", "Ipsum"].map(t) },
 ];
 
-// TODO: validate every item against what you can defend in an interview.
 export const landscape = [
-  { label: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML", "CSS"] },
-  { label: "Backend", items: ["Node.js", "Express", "Python", "Java"] },
-  { label: "APIs & Integration", items: ["REST APIs", "Postman", "JWT", "Ethers.js", "Zod"] },
-  { label: "Databases & Storage", items: ["MongoDB", "MySQL", "SQL", "IPFS"] },
-  { label: "AI, ML & Data", items: ["TensorFlow", "Keras", "Scikit-learn", "Pandas", "NumPy", "Power BI"] },
-  { label: "DevOps & Tooling", items: ["Docker", "Git", "GitHub Actions", "Hardhat"] },
-  { label: "CS Foundations", items: ["DSA", "OOP", "DBMS", "Operating Systems", "Computer Networks"] },
+  {
+    label: "Languages & Frameworks",
+    items: [
+      "JavaScript","TypeScript","Python", "Java", "C++", "Solidity", 
+      "React", "Next.js", "Node.js", "Express.js", "Tailwind CSS", "Ethers.js"
+    ]
+  },
+  {
+    label: "AI, ML, Data & Infrastructure",
+    items: [
+      "TensorFlow", "Keras", "Scikit-learn", "Seaborn", "SHAP", "Power BI", "MongoDB",
+      "MySQL", "PostgreSQL", "Docker", "Git", "Linux", "Hardhat", "MetaMask", "IPFS"
+    ]
+  },
 ];

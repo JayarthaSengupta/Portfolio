@@ -25,7 +25,7 @@ export default function TechStack({ items }: { items: Tech[] }) {
     let id: ReturnType<typeof setTimeout>;
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
-      setHint(true); id = setTimeout(() => setHint(false), 500); io.disconnect();
+      setHint(true); id = setTimeout(() => setHint(false), 200); io.disconnect();
     }, { threshold: 0.6 });
     io.observe(el);
     return () => { io.disconnect(); clearTimeout(id); };

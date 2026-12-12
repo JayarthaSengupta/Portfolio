@@ -9,6 +9,7 @@ const items = [
   { href: "/projects", label: "Projects", id: "projects" },
   { href: "/about", label: "About", id: "about" },
   { href: "/resume", label: "Resume", id: "resume" },
+  { href: "/contact", label: "Contact", id: "contact" }
 ];
 
 // Which dock item a route belongs to (-1 = none, e.g. /contact).
@@ -27,15 +28,26 @@ export default function Navbar() {
     if (path !== "/") { setActive(byRoute(path)); return; }
     let raf = 0;
     const spy = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const line = innerHeight * 0.4;
-        let a = 0;
-        items.forEach((it, i) => { if (document.getElementById(it.id)!.getBoundingClientRect().top <= line) a = i; });
-        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) a = items.length - 1;
-        setActive(a);
-      });
-    };
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(() => {
+    const line = innerHeight * 0.4;
+    let a = 0;
+
+    items.forEach((it, i) => {
+      const section = document.getElementById(it.id);
+
+      if (section && section.getBoundingClientRect().top <= line) {
+        a = i;
+      }
+    });
+
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) {
+      a = items.length - 1;
+    }
+
+    setActive(a);
+  });
+};
     spy();
     addEventListener("scroll", spy, { passive: true });
     addEventListener("resize", spy);

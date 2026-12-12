@@ -1,7 +1,7 @@
 import Link from "next/link";
 import ProjectsShowcase from "@/components/projects-showcase";
 import TechRibbons from "@/components/tech-ribbons";
-import { lorem, projects, site } from "@/lib/content";
+import { contactIntro, lorem, projects, site } from "@/lib/content";
 
 const link = "underline underline-offset-4 decoration-white/30 hover:decoration-white";
 
@@ -21,12 +21,21 @@ export default function Home() {
 
       <section id="projects" className="border-t border-line"><ProjectsShowcase projects={projects} /></section>
 
-      <section id="about" className="border-t border-line px-6 py-24 md:px-12">
+      <section id="about" className="border-t border-line px-6 pt-24 pb-1.5 md:px-12">
         <div className="grid gap-8 md:grid-cols-12">
           <h2 className="text-3xl font-semibold tracking-tight md:col-span-4 md:text-5xl">About</h2>
           <div className="max-w-2xl space-y-4 text-muted md:col-span-8">
-            <p>{lorem}</p>
-            <p>B.E. Information Technology, I²IT Pune.</p>
+            <p>
+              I'm naturally curious, drawn to understanding how things work and 
+              exploring ideas across different fields. I enjoy turning that curiosity 
+              into something tangible through engineering, combining analytical 
+              thinking with creativity to build systems that are both functional and 
+              thoughtfully designed.
+            </p>
+            <p>
+              <strong>Bachelor of Engineering in Information Technology</strong>, 
+            <span className="line-gap" />
+            International Institute of Information Technology, Pune.</p>
             <p><Link href="/about" className={link}>More about me</Link></p>
           </div>
         </div>
@@ -34,21 +43,11 @@ export default function Home() {
         <TechRibbons />
       </section>
 
-      <section id="resume" className="min-h-[80svh] border-t border-line px-6 py-24 md:px-12">
+      <section id="Contact" className="border-t border-line px-6 py-24 md:px-12">
         <div className="grid gap-8 md:grid-cols-12">
-          <h2 className="text-3xl font-semibold tracking-tight md:col-span-4 md:text-5xl">Experience & Education</h2>
-          <div className="max-w-2xl space-y-4 text-muted md:col-span-8">
-            <p>B.E. Information Technology, I²IT Pune, 2026.</p>
-            <p className="flex gap-8">
-              <Link href="/experience" className={link}>Experience</Link>
-              <Link href="/resume" className={link}>Resume</Link>
-            </p>
-          </div>
-        </div>
-        <div className="mt-24 grid gap-8 md:grid-cols-12">
           <h2 className="text-3xl font-semibold tracking-tight md:col-span-4 md:text-5xl">Contact</h2>
-          <div className="max-w-2xl space-y-4 text-muted md:col-span-8">
-            <p>{lorem}</p>
+          <div className="max-w-3xl space-y-4 text-muted md:col-span-8">
+            <h3>{contactIntro}</h3>
             <p className="flex flex-wrap gap-x-8 gap-y-2">
               <a href={site.links.email} className={link}>Email</a>
               <a href={site.links.linkedin} className={link}>LinkedIn</a>
