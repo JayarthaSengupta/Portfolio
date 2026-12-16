@@ -44,16 +44,22 @@ const short = "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do ei
 export const projects: Project[] = [
   { slug: "cognicare", name: "CogniCare", category: "Full-Stack · Healthcare · ML", status: "Completed", summary: short, github: "#",
     stack: ["Next.js", "Express", "MongoDB", "TypeScript", "Docker"].map(t) },
+    
   { slug: "crowdchain", name: "CrowdChain", category: "Blockchain · Smart Contracts", status: "Completed", summary: short, github: "#",
     stack: ["Solidity", "Hardhat", "Ethers.js", "IPFS"].map(t) },
+
   { slug: "managequik", name: "ManageQuik", category: "Python · Database · Analytics", status: "Completed", summary: short, github: "#",
     stack: ["Python", "MySQL", "Pandas", "Matplotlib"].map(t) },
+
   { slug: "stockprediction", name: "StockPrediction", category: "Machine Learning · Time Series", status: "Completed", summary: short, github: "#",
     stack: ["Python", "TensorFlow", "Keras", "Scikit-learn"].map(t) },
+
   { slug: "project-five", name: "Project Five", category: "Category", status: "Completed", summary: short, github: "#",
     stack: ["Lorem", "Ipsum"].map(t) },
+
   { slug: "project-six", name: "Project Six", category: "Category", status: "Completed", summary: short, github: "#",
     stack: ["Lorem", "Ipsum"].map(t) },
+    
   { slug: "upcoming", name: "Upcoming Project", category: "Category", status: "In progress", summary: short, github: "#",
     stack: ["Lorem", "Ipsum"].map(t) },
 ];

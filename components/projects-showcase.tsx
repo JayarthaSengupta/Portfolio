@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { Project } from "@/lib/content";
+import type { Project } from "@/lib/projects";
 import ProjectCard, { ProjectGrid } from "./project-card";
 
 const STEP_VH = 65;  // Scroll distance per card

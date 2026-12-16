@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ProjectGrid } from "@/components/project-card";
-import { projects } from "@/lib/content";
+import { projects } from "@/lib/projects";
 
 export const metadata: Metadata = { title: "Projects" };
 

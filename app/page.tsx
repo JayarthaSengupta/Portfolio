@@ -1,7 +1,8 @@
 import Link from "next/link";
 import ProjectsShowcase from "@/components/projects-showcase";
 import TechRibbons from "@/components/tech-ribbons";
-import { contactIntro, lorem, projects, site } from "@/lib/content";
+import { contactIntro, lorem, site } from "@/lib/content";
+import { projects } from "@/lib/projects";
 
 const link = "underline underline-offset-4 decoration-white/30 hover:decoration-white";
 
